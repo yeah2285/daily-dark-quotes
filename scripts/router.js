@@ -31,8 +31,24 @@ class Router {
       this.handleRoute();
     });
 
+    // 设置底部导航点击事件
+    this.setupBottomNav();
+
     // 初始路由
     this.handleRoute();
+  }
+
+  /**
+   * 设置底部导航点击事件
+   */
+  setupBottomNav() {
+    document.querySelectorAll('.bottom-nav-item').forEach(item => {
+      item.addEventListener('click', (e) => {
+        e.preventDefault();
+        const route = item.getAttribute('data-route');
+        this.navigate(route);
+      });
+    });
   }
 
   /**
