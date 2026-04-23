@@ -21,31 +21,39 @@ class Router {
    * 初始化路由
    */
   init() {
+    // 等待 DOM 加载完成
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        this.setupBottomNav();
+        this.handleRoute();
+      });
+    } else {
+      // DOM 已经加载完成
+      this.setupBottomNav();
+      this.handleRoute();
+    }
+
     // 监听 hash 变化
     window.addEventListener('hashchange', () => {
       this.handleRoute();
     });
-
-    // 监听页面加载
-    window.addEventListener('load', () => {
-      this.handleRoute();
-    });
-
-    // 设置底部导航点击事件
-    this.setupBottomNav();
-
-    // 初始路由
-    this.handleRoute();
   }
 
   /**
    * 设置底部导航点击事件
    */
   setupBottomNav() {
-    document.querySelectorAll('.bottom-nav-item').forEach(item => {
+    console.log('[Router] Setting up bottom navigation...');
+    const navItems = document.querySelectorAll('.bottom-nav-item');
+    console.log('[Router] Found nav items:', navItems.length);
+
+    navItems.forEach((item, index) => {
+      const route = item.getAttribute('data-route');
+      console.log(`[Router] Nav item ${index}: route=${route}`);
+
       item.addEventListener('click', (e) => {
         e.preventDefault();
-        const route = item.getAttribute('data-route');
+        console.log(`[Router] Nav item clicked: ${route}`);
         this.navigate(route);
       });
     });
