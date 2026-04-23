@@ -1,0 +1,27 @@
+{
+  "name": "daily-dark-quotes",
+  "version": "1.0.0",
+  "description": "每天用一句揭露人性黑暗的世界名句，保持清醒",
+  "main": "src/scripts/app.js",
+  "scripts": {
+    "test": "echo \"Run tests manually for now\"",
+    "lint": "eslint src/**/*.js",
+    "format": "prettier --write \"src/**/*.{js,css,html}\"",
+    "serve": "npx http-server . -p 8080 -c-1",
+    "deploy": "gh-pages -d . -b gh-pages"
+  },
+  "keywords": [
+    "pwa",
+    "quotes",
+    "dark",
+    "progressive-web-app"
+  ],
+  "author": "Daily Dark Quotes",
+  "license": "MIT",
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "prettier": "^3.2.5",
+    "gh-pages": "^6.1.1",
+    "http-server": "^14.1.1"
+  }
+}
