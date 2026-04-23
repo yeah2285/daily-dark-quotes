@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生成 PWA 图标</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #0A0A0A;
+      color: #fff;
+    }
+    h1 { color: #E53935; }
+    .icon-preview {
+      display: flex;
+      gap: 40px;
+      margin: 20px 0;
+    }
+    .icon-box {
+      text-align: center;
+    }
+    canvas {
+      border: 2px solid #2A2A2A;
+      margin: 10px 0;
+    }
+    button {
+      background: #E53935;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    button:hover { background: #C62828; }
+    .instructions {
+      background: #141414;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+    code {
+      background: #000;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎨 PWA 图标生成器</h1>
+
+  <div class="instructions">
+    <h3>📝 使用说明：</h3>
+    <ol>
+      <li>点击"生成图标"按钮</li>
+      <li>等待图标生成（会自动预览）</li>
+      <li>点击下载按钮保存图标</li>
+      <li>将图标保存到 <code>src/assets/images/</code> 目录</li>
+      <li>文件名必须是 <code>icon-192.png</code> 和 <code>icon-512.png</code></li>
+    </ol>
+  </div>
+
+  <button onclick="generateIcons()">✨ 生成图标</button>
+
+  <div class="icon-preview">
+    <div class="icon-box">
+      <h3>192×192</h3>
+      <canvas id="canvas192" width="192" height="192"></canvas>
+      <br>
+      <button onclick="downloadIcon(192)">⬇️ 下载 192×192</button>
+    </div>
+    <div class="icon-box">
+      <h3>512×512</h3>
+      <canvas id="canvas512" width="512" height="512"></canvas>
+      <br>
+      <button onclick="downloadIcon(512)">⬇️ 下载 512×512</button>
+    </div>
+  </div>
+
+  <script>
+    function generateIcons() {
+      drawIcon(192);
+      drawIcon(512);
+    }
+
+    function drawIcon(size) {
+      const canvas = document.getElementById(`canvas${size}`);
+      const ctx = canvas.getContext('2d');
+
+      // 黑色背景
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, size, size);
+
+      // 红色心形
+      ctx.fillStyle = '#E53935';
+      const centerX = size / 2;
+      const centerY = size / 2;
+      const heartSize = size * 0.4;
+
+      // 绘制心形路径
+      ctx.beginPath();
+      const topCurveHeight = heartSize * 0.3;
+      ctx.moveTo(centerX, centerY + topCurveHeight);
+
+      // 左半心
+      ctx.bezierCurveTo(
+        centerX, centerY,
+        centerX - heartSize / 2, centerY - topCurveHeight,
+        centerX - heartSize / 2, centerY - topCurveHeight
+      );
+
+      ctx.bezierCurveTo(
+        centerX - heartSize / 2, centerY + topCurveHeight * 0.1,
+        centerX, centerY + topCurveHeight * 1.2,
+        centerX, centerY + heartSize
+      );
+
+      // 右半心
+      ctx.bezierCurveTo(
+        centerX, centerY + topCurveHeight * 1.2,
+        centerX + heartSize / 2, centerY + topCurveHeight * 0.1,
+        centerX + heartSize / 2, centerY - topCurveHeight
+      );
+
+      ctx.bezierCurveTo(
+        centerX + heartSize / 2, centerY - topCurveHeight,
+        centerX, centerY,
+        centerX, centerY + topCurveHeight
+      );
+
+      ctx.fill();
+    }
+
+    function downloadIcon(size) {
+      const canvas = document.getElementById(`canvas${size}`);
+      const url = canvas.toDataURL('image/png');
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `icon-${size}.png`;
+      link.click();
+    }
+
+    // 页面加载时自动生成
+    window.onload = generateIcons;
+  </script>
+</body>
+</html>
