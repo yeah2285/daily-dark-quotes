@@ -2,27 +2,27 @@
   "name": "每日黑暗语录",
   "short_name": "黑暗语录",
   "description": "每天用一句揭露人性黑暗的世界名句，保持清醒",
-  "start_url": "/",
+  "start_url": "/daily-dark-quotes/?source=pwa",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#000000",
   "orientation": "portrait",
-  "scope": "/",
+  "scope": "/daily-dark-quotes/",
   "icons": [
     {
-      "src": "/src/assets/images/icon-192.svg",
+      "src": "/daily-dark-quotes/src/assets/images/icon-192.svg",
       "sizes": "192x192",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "/src/assets/images/icon-512.svg",
+      "src": "/daily-dark-quotes/src/assets/images/icon-512.svg",
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "/src/assets/images/icon-512.svg",
+      "src": "/daily-dark-quotes/src/assets/images/icon-512.svg",
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "maskable"
@@ -34,10 +34,10 @@
       "name": "今日警句",
       "short_name": "今天",
       "description": "查看今天的黑暗语录",
-      "url": "/#/today",
+      "url": "/daily-dark-quotes/#/today",
       "icons": [
         {
-          "src": "/src/assets/images/icon-192.svg",
+          "src": "/daily-dark-quotes/src/assets/images/icon-192.svg",
           "sizes": "192x192"
         }
       ]
@@ -46,10 +46,10 @@
       "name": "收藏",
       "short_name": "收藏",
       "description": "查看收藏的语录",
-      "url": "/#/favorites",
+      "url": "/daily-dark-quotes/#/favorites",
       "icons": [
         {
-          "src": "/src/assets/images/icon-192.svg",
+          "src": "/daily-dark-quotes/src/assets/images/icon-192.svg",
           "sizes": "192x192"
         }
       ]
@@ -57,13 +57,13 @@
   ],
   "screenshots": [
     {
-      "src": "/screenshot-wide.png",
+      "src": "/daily-dark-quotes/screenshot-wide.png",
       "sizes": "1280x720",
       "type": "image/png",
       "form_factor": "wide"
     },
     {
-      "src": "/screenshot-narrow.png",
+      "src": "/daily-dark-quotes/screenshot-narrow.png",
       "sizes": "750x1334",
       "type": "image/png",
       "form_factor": "narrow"

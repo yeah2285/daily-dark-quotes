@@ -5,24 +5,24 @@
 
 const CACHE_NAME = 'daily-dark-quotes-v1';
 const urlsToCache = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/src/styles/design-tokens.css',
-  '/src/styles/reset.css',
-  '/src/styles/main.css',
-  '/src/data/quotes.json',
-  '/src/scripts/utils/date.js',
-  '/src/scripts/utils/storage.js',
-  '/src/scripts/utils/quotes.js',
-  '/src/scripts/utils/canvas.js',
-  '/src/scripts/utils/share.js',
-  '/src/scripts/components/toast.js',
-  '/src/scripts/router.js',
-  '/src/scripts/app.js',
-  '/src/scripts/pages/today.js',
-  '/src/scripts/pages/calendar.js',
-  '/src/scripts/pages/favorites.js',
+  '/daily-dark-quotes/',
+  '/daily-dark-quotes/index.html',
+  '/daily-dark-quotes/manifest.json',
+  '/daily-dark-quotes/src/styles/design-tokens.css',
+  '/daily-dark-quotes/src/styles/reset.css',
+  '/daily-dark-quotes/src/styles/main.css',
+  '/daily-dark-quotes/src/data/quotes.json',
+  '/daily-dark-quotes/src/scripts/utils/date.js',
+  '/daily-dark-quotes/src/scripts/utils/storage.js',
+  '/daily-dark-quotes/src/scripts/utils/quotes.js',
+  '/daily-dark-quotes/src/scripts/utils/canvas.js',
+  '/daily-dark-quotes/src/scripts/utils/share.js',
+  '/daily-dark-quotes/src/scripts/components/toast.js',
+  '/daily-dark-quotes/src/scripts/router.js',
+  '/daily-dark-quotes/src/scripts/app.js',
+  '/daily-dark-quotes/src/scripts/pages/today.js',
+  '/daily-dark-quotes/src/scripts/pages/calendar.js',
+  '/daily-dark-quotes/src/scripts/pages/favorites.js',
 ];
 
 // 安装事件
@@ -107,7 +107,7 @@ self.addEventListener('fetch', (event) => {
 
         // 如果是 HTML 请求，返回离线页面
         if (request.mode === 'navigate') {
-          return caches.match('/index.html');
+          return caches.match('/daily-dark-quotes/index.html');
         }
 
         // 其他请求返回错误
@@ -132,8 +132,8 @@ self.addEventListener('push', (event) => {
 
   const options = {
     body: event.data ? event.data.text() : '每日黑暗语录已更新',
-    icon: '/src/assets/images/icon-192.png',
-    badge: '/src/assets/images/icon-192.png',
+    icon: '/daily-dark-quotes/src/assets/images/icon-192.svg',
+    badge: '/daily-dark-quotes/src/assets/images/icon-192.svg',
     vibrate: [200, 100, 200],
     tag: 'daily-quote',
   };
@@ -147,6 +147,6 @@ self.addEventListener('push', (event) => {
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
   event.waitUntil(
-    clients.openWindow('/')
+    clients.openWindow('/daily-dark-quotes/')
   );
 });

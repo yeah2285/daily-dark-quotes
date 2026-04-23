@@ -7,15 +7,15 @@
   <meta name="theme-color" content="#000000">
 
   <!-- PWA Manifest -->
-  <link rel="manifest" href="/manifest.json">
-  <link rel="icon" type="image/png" sizes="192x192" href="/src/assets/images/icon-192.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="/src/assets/images/icon-512.png">
-  <link rel="apple-touch-icon" href="/src/assets/images/icon-192.png">
+  <link rel="manifest" href="/daily-dark-quotes/manifest.json">
+  <link rel="icon" type="image/svg+xml" sizes="192x192" href="/daily-dark-quotes/src/assets/images/icon-192.svg">
+  <link rel="icon" type="image/svg+xml" sizes="512x512" href="/daily-dark-quotes/src/assets/images/icon-512.svg">
+  <link rel="apple-touch-icon" href="/daily-dark-quotes/src/assets/images/icon-192.svg">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="/src/styles/design-tokens.css">
-  <link rel="stylesheet" href="/src/styles/reset.css">
-  <link rel="stylesheet" href="/src/styles/main.css">
+  <link rel="stylesheet" href="/daily-dark-quotes/src/styles/design-tokens.css">
+  <link rel="stylesheet" href="/daily-dark-quotes/src/styles/reset.css">
+  <link rel="stylesheet" href="/daily-dark-quotes/src/styles/main.css">
 
   <!-- CSP -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:;">
@@ -144,31 +144,31 @@
 
   <!-- Scripts -->
   <!-- Utils -->
-  <script src="/src/scripts/utils/date.js"></script>
-  <script src="/src/scripts/utils/storage.js"></script>
-  <script src="/src/scripts/utils/quotes.js"></script>
-  <script src="/src/scripts/utils/share.js"></script>
-  <script src="/src/scripts/utils/canvas.js"></script>
+  <script src="/daily-dark-quotes/src/scripts/utils/date.js"></script>
+  <script src="/daily-dark-quotes/src/scripts/utils/storage.js"></script>
+  <script src="/daily-dark-quotes/src/scripts/utils/quotes.js"></script>
+  <script src="/daily-dark-quotes/src/scripts/utils/share.js"></script>
+  <script src="/daily-dark-quotes/src/scripts/utils/canvas.js"></script>
 
   <!-- Components -->
-  <script src="/src/scripts/components/toast.js"></script>
+  <script src="/daily-dark-quotes/src/scripts/components/toast.js"></script>
 
   <!-- Router -->
-  <script src="/src/scripts/router.js"></script>
+  <script src="/daily-dark-quotes/src/scripts/router.js"></script>
 
   <!-- App State -->
-  <script src="/src/scripts/app.js"></script>
+  <script src="/daily-dark-quotes/src/scripts/app.js"></script>
 
   <!-- Pages -->
-  <script src="/src/scripts/pages/today.js"></script>
-  <script src="/src/scripts/pages/calendar.js"></script>
-  <script src="/src/scripts/pages/favorites.js"></script>
+  <script src="/daily-dark-quotes/src/scripts/pages/today.js"></script>
+  <script src="/daily-dark-quotes/src/scripts/pages/calendar.js"></script>
+  <script src="/daily-dark-quotes/src/scripts/pages/favorites.js"></script>
 
   <!-- Service Worker Registration -->
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js')
+        navigator.serviceWorker.register('/daily-dark-quotes/sw.js')
           .then((registration) => {
             console.log('ServiceWorker registration successful');
           })

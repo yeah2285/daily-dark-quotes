@@ -27,7 +27,7 @@ async function loadQuotes() {
     }
 
     // 从 JSON 文件加载
-    const response = await fetch('/src/data/quotes.json');
+    const response = await fetch('/daily-dark-quotes/src/data/quotes.json');
     if (!response.ok) {
       throw new Error('Failed to load quotes');
     }
