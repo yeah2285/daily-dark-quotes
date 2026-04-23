@@ -1,0 +1,185 @@
+/**
+ * Daily Dark Quotes - Design Tokens
+ * 基于 W3C Design Tokens Community Group 规范
+ */
+
+:root {
+  /* ========================================
+   COLORS
+   ======================================== */
+
+  /* Base Colors */
+  --color-base-black: #000000;
+  --color-base-dark: #0A0A0A;
+  --color-base-surface: #141414;
+
+  /* Accent Colors */
+  --color-accent-red-primary: #E53935;
+  --color-accent-red-dark: #C62828;
+  --color-accent-red-light: #FFCDD2;
+
+  /* Text Colors */
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #B0B0B0;
+  --color-text-tertiary: #666666;
+
+  /* Border Colors */
+  --color-border-default: #2A2A2A;
+  --color-border-focus: #E53935;
+
+  /* Semantic Colors */
+  --color-semantic-error: #EF5350;
+  --color-semantic-success: #4CAF50;
+  --color-semantic-warning: #FFA726;
+  --color-semantic-info: #42A5F5;
+
+  /* ========================================
+   TYPOGRAPHY
+   ======================================== */
+
+  /* Font Families */
+  --font-family-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-family-monospace: 'SF Mono', 'Monaco', 'Courier New', monospace;
+
+  /* Font Sizes */
+  --font-size-xxs: 10px;
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-base: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 24px;
+  --font-size-2xl: 32px;
+  --font-size-3xl: 48px;
+  --font-size-display: 64px;
+
+  /* Font Weights */
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Line Heights */
+  --font-line-height-tight: 1.2;
+  --font-line-height-base: 1.5;
+  --font-line-height-relaxed: 1.8;
+
+  /* ========================================
+   SPACING
+   ======================================== */
+
+  --spacing-0: 0;
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+  --spacing-20: 80px;
+
+  /* Page Spacing */
+  --spacing-page-horizontal: 16px;
+  --spacing-page-vertical: 20px;
+
+  /* ========================================
+   SIZES
+   ======================================== */
+
+  /* Icon Sizes */
+  --size-icon-xs: 16px;
+  --size-icon-sm: 20px;
+  --size-icon-md: 24px;
+  --size-icon-lg: 32px;
+  --size-icon-xl: 48px;
+
+  /* Component Sizes */
+  --size-button-height: 48px;
+  --size-bottom-nav-height: 56px;
+  --size-header-height: 56px;
+  --size-month-header-height: 48px;
+
+  /* ========================================
+   BORDER RADIUS
+   ======================================== */
+
+  --border-radius-none: 0;
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 16px;
+  --border-radius-xl: 24px;
+  --border-radius-full: 9999px;
+
+  /* ========================================
+   SHADOWS
+   ======================================== */
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+
+  /* ========================================
+   MOTION
+   ======================================== */
+
+  /* Easing */
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Duration */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+
+  /* ========================================
+   BREAKPOINTS
+   ======================================== */
+
+  --breakpoint-xs: 320px;
+  --breakpoint-sm: 375px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+
+  /* ========================================
+   Z-INDEX
+   ======================================== */
+
+  --z-index-base: 1;
+  --z-index-dropdown: 100;
+  --z-index-sticky: 200;
+  --z-index-fixed: 300;
+  --z-index-modal-backdrop: 400;
+  --z-index-modal: 500;
+  --z-index-popover: 600;
+  --z-index-tooltip: 700;
+}
+
+/* ========================================
+   DARK MODE (already dark, but for completeness)
+   ======================================== */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Already using dark theme */
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
